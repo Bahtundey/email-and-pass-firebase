@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>My Dashboard</h1>
+    <!-- <img src="" alt="" id="img">  -->
+    <div id="display">
+        <img src="https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUyZXY0bGVocWU2eDNheWhmMThnbTJvbHhudDN4ODQ2MmYzbmZib29xZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/uIJBFZoOaifHf52MER/200w.gif" alt="">
+    </div>
+    <button onclick="checkOut()">Sign Out</button>
+
+
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut  } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+      
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+          apiKey: "AIzaSyBxCeIkUw6KWvFng-eM3wVDshBjjCtwxkk",
+          authDomain: "login-3006e.firebaseapp.com",
+          projectId: "login-3006e",
+          storageBucket: "login-3006e.firebasestorage.app",
+          messagingSenderId: "129285266979",
+          appId: "1:129285266979:web:e857ead333e9c91470db96"
+        };
+      
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth();
+        onAuthStateChanged(auth, (user) => {
+  if (user) {
+    console.log(user);
+    display.innerHTML=''
+    display.innerHTML += `<div>Welcome ${user.displayName}</div>
+                          <p>Your email is: ${user.email}</P>
+                            <img src="${user.photoURL}" style="border-radius: 70px" > `
+    
+  } else {
+    // User is signed out
+    // ...
+    display.innerHTML=''
+    display.innerHTML = 'You have to sign in <br>Redirecting...'
+    setTimeout(() => {
+        window.location.href= 'index.html'
+    }, 1000);
+  }
+});
+
+const checkOut = () => {
+    signOut(auth).then(() => {
+  console.log('Goodbye');
+  alert('User signed out')
+  
+}).catch((error) => {
+  // An error happened.
+  console.log(error);
+  
+});
+}
+ window.checkOut=checkOut 
+</script>
+    
+</body>
+</html>

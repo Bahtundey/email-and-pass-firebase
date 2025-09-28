@@ -4,23 +4,141 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Sign In</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .form-container {
+      background: #fff;
+      color: #333;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 400px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-weight: bold;
+    }
+
+    .form-container .input-group {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .form-container input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-container input:focus {
+      border-color: #2575fc;
+      outline: none;
+      box-shadow: 0 0 5px rgba(37, 117, 252, 0.5);
+    }
+
+    .form-container .input-group .fa-eye {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #aaa;
+    }
+
+    .form-container button {
+      width: 100%;
+      padding: 0.8rem;
+      background: #2575fc;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .form-container button:hover {
+      background: #1a5bb8;
+    }
+
+    .form-container .link {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .form-container .link a {
+      color: #2575fc;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .form-container .link a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <input type="email" id="email" placeholder="example@gmail.com">
-  <input type="password" id="password" placeholder="************">
-  <button onclick="checkIn()">Sign In</button>
-  <button onclick="googleSignIn()">Google sign in</button>
-  <button onclick="gitSignIn()">Github sign in</button>
-  
+  <div class="form-container">
+    <h2>Sign In</h2>
+    <input type="email" id="email" placeholder="example@gmail.com">
+    <div class="input-group">
+      <input type="password" id="password" placeholder="************">
+      <i class="fas fa-eye" id="togglePassword"></i>
+    </div>
+    <button onclick="checkIn()">Sign In with Email and Password</button>
+    <div class="link">Don't have an account? <a href="signUp.html">Sign Up</a></div>
+    <hr>
+    <button onclick="googleSignIn()" style="background: #135e0f; margin-top: 1rem;">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google Logo" style="width: 20px; height: 20px;">
+      Sign In with Google
+    </button>
+    <button onclick="gitSignIn()" style="background: #333; margin-top: 0.5rem;">
+      <i class="fab fa-github"></i>
+      Sign In with GitHub
+    </button>
+  </div>
 
   <script type="module">
-    // Import the functions you need from the SDKs you need
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword,sendEmailVerification, GoogleAuthProvider, GithubAuthProvider, signInWithPopup  } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword , GoogleAuthProvider, GithubAuthProvider, signInWithPopup, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
 
-    // Your web app's Firebase configuration
     const firebaseConfig = {
       apiKey: "AIzaSyBxCeIkUw6KWvFng-eM3wVDshBjjCtwxkk",
       authDomain: "login-3006e.firebaseapp.com",
@@ -30,78 +148,84 @@
       appId: "1:129285266979:web:e857ead333e9c91470db96"
     };
 
-    // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
     const providers = new GithubAuthProvider();
 
     const checkIn = () => {
-      const email =document.getElementById("email").value ;
-      const password =document.getElementById("password").value
-      createUserWithEmailAndPassword(auth, email, password)
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      signInWithEmailAndPassword(auth, email, password)
         .then((userCredential) => {
-      
           const user = userCredential.user;
           console.log(user);
-          
+          setTimeout(() => {
+            user ? window.location.href = 'dashboard.html' : window.location.href = 'index.html';
+          }, 1500);
         })
         .catch((error) => {
           const errorCode = error.code;
           const errorMessage = error.message;
           console.log(errorCode);
           console.log(errorMessage);
-          
-          
-          // ..
+          if (errorMessage) {
+            alert('Invalid Credentials. Kindly Sign Up and Sign In again. Check your email for password reset steps.');
+            sendPasswordResetEmail(auth, email)
+              .then(() => {
+                console.log('Password reset email sent!');
+              })
+              .catch((error) => {
+                console.log(error.code, error.message);
+              });
+          }
         });
+    };
 
-    }
-
-     const googleSignIn = () => {
+    const googleSignIn = () => {
       signInWithPopup(auth, provider)
-  .then((result) => {
-    const user = result.user;
-    console.log(user);
-    
-    
-  }).catch((error) => {
-    // Handle Errors here.
-    const errorCode = error.code;
-    const errorMessage = error.message;
-    console.log(errorCode);
-    console.log(errorMessage);
-    
-    
-  });
-     }
+        .then((result) => {
+          const user = result.user;
+          setTimeout(() => {
+            user ? window.location.href = 'dashboard.html' : window.location.href = 'index.html';
+          }, 1500);
+          console.log(user);
+        })
+        .catch((error) => {
+          console.log(error.code, error.message);
+        });
+    };
 
-     const gitSignIn = () => {
+    const gitSignIn = () => {
       signInWithPopup(auth, providers)
-  .then((result) => {
-    
-    const user = result.user;
-    console.log(user);
-    
-  }).catch((error) => {
-    // Handle Errors here.
-    const errorCode = error.code;
-    const errorMessage = error.message;
-   console.log(errorCode);
-   console.log(errorMessage);
-   
-   
-   
-   
-  });
+        .then((result) => {
+          const user = result.user;
+          setTimeout(() => {
+            user ? window.location.href = 'dashboard.html' : window.location.href = 'index.html';
+          }, 1500);
+          console.log(user);
+        })
+        .catch((error) => {
+          console.log(error.code, error.message);
+          if (error.message) {
+            alert('Email already in use');
+          }
+        });
+    };
 
-     }
-window.checkIn=checkIn
-window.googleSignIn=googleSignIn
-window.gitSignIn=gitSignIn
+    window.checkIn = checkIn;
+    window.googleSignIn = googleSignIn;
+    window.gitSignIn = gitSignIn;
 
+    // Toggle password visibility
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
 
-
+    togglePassword.addEventListener("click", () => {
+      const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+      passwordInput.setAttribute("type", type);
+      togglePassword.classList.toggle("fa-eye-slash");
+    });
   </script>
 </body>
 
